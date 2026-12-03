@@ -45,6 +45,24 @@ services:
       mysql:
         # same for mysql
         condition: service_healthy
+      warp-proxy:
+        # Telegram is reachable only through this proxy (TELEGRAM_PROXY)
+        condition: service_started
+    networks:
+      - donbass-post-network
+
+  # == WARP SOCKS5 proxy for Telegram ==========================================
+  # Userspace AmneziaWG client (junk packets only) to Cloudflare WARP, exposed as
+  # a SOCKS5 proxy. The bot reaches it as socks5h://botrelay:<pass>@warp-proxy:1080
+  # Pinned by digest: the image you tested, not whatever :latest becomes.
+  warp-proxy:
+    image: ghcr.io/artem-russkikh/wireproxy-awg@sha256:55346f15716f09428363d8b990042ee3bd40c23ef934c5d9ab916ac1a0acc788
+    restart: unless-stopped
+    volumes:
+      # Lives on the host, outside the deploy dir; owned by 65532 (the image's
+      # nonroot user), mode 600. Holds the WARP private key and proxy password.
+      - /etc/wireproxy/config:/etc/wireproxy/config:ro
+    # No ports: only containers on donbass-post-network can reach the proxy
     networks:
       - donbass-post-network
 
