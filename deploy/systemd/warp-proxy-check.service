@@ -1,0 +1,9 @@
+# Runs the warp-proxy health check once; started every 2 minutes by warp-proxy-check.timer.
+# If wireproxy's /readyz fails (no ping back from CheckAlive through WARP), restart the container:
+# a stuck handshake recovers on a new source port.
+[Unit]
+Description=Restart warp-proxy if its WARP tunnel is dead
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'curl -fsS -m 5 http://127.0.0.1:9080/readyz > /dev/null || { echo "readyz failed, restarting warp-proxy"; docker restart telegram-bot-warp-proxy-1; }'

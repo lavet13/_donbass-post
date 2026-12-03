@@ -1,0 +1,11 @@
+# Every 2 minutes, not 1: a freshly restarted proxy needs time to finish its handshake
+# before it is judged, so there is no need for a failure counter.
+[Unit]
+Description=Check warp-proxy every 2 minutes
+
+[Timer]
+OnBootSec=3min
+OnUnitActiveSec=2min
+
+[Install]
+WantedBy=timers.target

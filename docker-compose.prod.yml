@@ -63,9 +63,11 @@ services:
       # nonroot user), mode 600. Holds the WARP private key and proxy password.
       - /etc/wireproxy/config:/etc/wireproxy/config:ro
     command: ["--config", "/etc/wireproxy/config", "--info", "0.0.0.0:9080"]
+    # Only the health endpoint is published, and only on the host's loopback
+    # (deploy/systemd/warp-proxy-check polls it). The SOCKS5 port 1080 is NOT
+    # published: only containers on donbass-post-network can reach the proxy.
     ports:
-      - "127.0.0.1:9080:9080" # health only and only on the server itself
-    # No ports: only containers on donbass-post-network can reach the proxy
+      - "127.0.0.1:9080:9080"
     networks:
       - donbass-post-network
 
