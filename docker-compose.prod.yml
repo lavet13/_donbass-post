@@ -62,6 +62,9 @@ services:
       # Lives on the host, outside the deploy dir; owned by 65532 (the image's
       # nonroot user), mode 600. Holds the WARP private key and proxy password.
       - /etc/wireproxy/config:/etc/wireproxy/config:ro
+    command: ["--config", "/etc/wireproxy/config", "--info", "0.0.0.0:9080"]
+    ports:
+      - "127.0.0.1:9080:9080" # health only and only on the server itself
     # No ports: only containers on donbass-post-network can reach the proxy
     networks:
       - donbass-post-network
