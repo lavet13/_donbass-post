@@ -147,6 +147,9 @@ jobs:
             set -e
             cd ~/telegram-bot
 
+            printf 'CERTBOT_EMAIL=%s\n' "$CERTBOT_EMAIL" > .env
+            chmod 600 .env
+
             if [[ "$FULL_REBUILD" == "true" ]]; then
               echo "⚠️ Full rebuild requested (no cache)"
 

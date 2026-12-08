@@ -92,5 +92,8 @@ jobs:
           script: |
             cd ~/telegram-bot
 
+            printf 'CERTBOT_EMAIL=%s\n' "$CERTBOT_EMAIL" > .env
+            chmod 600 .env
+
             docker compose -f docker-compose.yml -f docker-compose.prod.yml \
               restart nginx-certbot
