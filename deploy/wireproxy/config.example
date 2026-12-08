@@ -1,0 +1,52 @@
+# wireproxy-awg config for the warp-proxy service (docker-compose.prod.yml).
+#
+# On the host this file lives at /etc/wireproxy/config, NOT in the repo: it holds the
+# WARP private key and the SOCKS5 password. Set it up once per server:
+#
+#   sudo install -d -m 755 /etc/wireproxy
+#   sudo cp config.example /etc/wireproxy/config      # then fill in every <...>
+#   sudo chown 65532:65532 /etc/wireproxy/config      # the image runs as uid 65532 (distroless nonroot)
+#   sudo chmod 600 /etc/wireproxy/config
+#
+# Keys come from a SEPARATE WARP registration for this server (`wgcf register` +
+# `wgcf generate`, run on a PC): never reuse another server's WARP key, two machines
+# on one key keep stealing the session from each other.
+
+[Interface]
+PrivateKey = <PrivateKey from wgcf-profile.conf>
+# IPv4 only: the tunnel carries no IPv6
+Address = <IPv4 Address from wgcf-profile.conf>/32
+MTU = 1280
+# The proxy resolves names itself (socks5h), through the tunnel
+DNS = 1.1.1.1, 1.0.0.1
+# Pinged through the tunnel; /readyz on --info reports the last pong (used by deploy/systemd/warp-proxy-check)
+CheckAlive = 1.1.1.1
+
+# Obfuscation that a plain WireGuard server (Cloudflare WARP) tolerates: only extra
+# packets it ignores. Junk packets before every handshake:
+Jc = 4
+Jmin = 40
+Jmax = 70
+# These must stay at plain-WireGuard values, or WARP can't read the packets:
+S1 = 0
+S2 = 0
+H1 = 1
+H2 = 2
+H3 = 3
+H4 = 4
+# DNS-reply-shaped decoy sent before every handshake
+I1 = <r 2><b 0x858000010001000000001f><rc 31><b 0x0463646e730669636c6f756403636f6d0000010001c00c000100010000003c0004c5439380>
+
+[Peer]
+PublicKey = <PublicKey from wgcf-profile.conf>
+AllowedIPs = 0.0.0.0/0
+Endpoint = engage.cloudflareclient.com:2408
+PersistentKeepalive = 25
+
+[Socks5]
+# Inside the container; the port is not published, so only donbass-post-network reaches it
+BindAddress = 0.0.0.0:1080
+Username = botrelay
+# openssl rand -hex 24; the same value goes into the TELEGRAM_PROXY secret:
+# socks5h://botrelay:<password>@warp-proxy:1080
+Password = <CHANGE_ME>
