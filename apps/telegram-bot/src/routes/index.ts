@@ -25,7 +25,7 @@ import { parseInteger } from "@/utils/parse";
 import type { TrackGlobalResponse } from "@/track-global/types";
 import { isFresh, slimTrackData } from "@/track-global/service";
 import type { Prisma } from "@/lib/prisma/client";
-import { makeProxyDispatcher } from "@/utils/proxy";
+import { makeChainedProxyDispatcher } from "@/utils/proxy";
 import { fetch } from "undici";
 import {
   AliexpressTestSchema,
@@ -405,7 +405,10 @@ export function createRoutes(bot: TCustomBot): Router {
       return Response.json({ source: "cached", data: cached.payload });
     }
 
-    const dispatcher = makeProxyDispatcher(config.telegram.proxy);
+    const dispatcher = makeChainedProxyDispatcher(
+      config.telegram.proxy,
+      config.geoProxy,
+    );
 
     let res: Response;
     try {

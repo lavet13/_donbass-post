@@ -26,4 +26,5 @@ export type AppConfig = {
     bearer: string | undefined;
     host: string;
   },
+  geoProxy?: string;
 };

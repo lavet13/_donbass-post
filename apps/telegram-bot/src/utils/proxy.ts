@@ -1,4 +1,8 @@
-import { socksConnector } from "fetch-socks";
+import {
+  socksConnector,
+  socksDispatcher,
+  type SocksProxies,
+} from "fetch-socks";
 import { Agent } from "undici";
 import { lookup } from "node:dns/promises";
 
@@ -10,14 +14,7 @@ import { lookup } from "node:dns/promises";
  */
 export function makeProxyDispatcher(proxyUrl: string | undefined) {
   if (!proxyUrl) return undefined;
-  const u = new URL(proxyUrl); // URL parses socks5:// fine
-  const connector = socksConnector({
-    type: 5,
-    host: u.hostname,
-    port: Number(u.port),
-    userId: decodeURIComponent(u.username) || undefined,
-    password: decodeURIComponent(u.password) || undefined,
-  });
+  const connector = socksConnector(toSocksProxy(proxyUrl));
   return new Agent({
     connect: async (opts, callback) => {
       let address: string;
@@ -38,4 +35,21 @@ export function makeProxyDispatcher(proxyUrl: string | undefined) {
       );
     },
   });
+}
+
+export function makeChainedProxyDispatcher(first?: string, second?: string) {
+  if (!second) return makeProxyDispatcher(first);
+  if (!first) return socksDispatcher(toSocksProxy(second));
+  return socksDispatcher([toSocksProxy(first), toSocksProxy(second)]);
+}
+
+function toSocksProxy(url: string) {
+  const u = new URL(url); // URL parses socks5:// fine
+  return {
+    type: 5,
+    host: u.hostname,
+    port: Number(u.port),
+    userId: decodeURIComponent(u.username),
+    password: decodeURIComponent(u.password),
+  } satisfies SocksProxies;
 }

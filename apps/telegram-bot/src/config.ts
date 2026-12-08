@@ -41,6 +41,7 @@ function buildConfig(env: RawEnv): AppConfig {
       bearer: env.TRACK_GLOBAL_BEARER,
       host: env.RAPIDAPI_HOST,
     },
+    geoProxy: env.GEO_PROXY,
   };
 }
 
