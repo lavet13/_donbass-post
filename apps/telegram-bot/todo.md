@@ -153,6 +153,18 @@ See `project-organization-strategies.md`.
 - [ ] **TEST: removeManager's last-manager invariant is the first real test candidate** — guards
       a catastrophic silent state (zero managers → notifications go nowhere, only a warning
       logged), tricky logic, hard to reproduce by hand. Needs a real Postgres → integration test + test-DB scaffolding. Do it if/when that scaffolding exists.
+- [ ] **NOTE: `api.telegram.org` is pinned to `149.154.167.220`** (`extra_hosts` on the
+      `telegram-bot` service in `docker-compose.prod.yml`) [2026-12-08]. Through the WARP
+      proxy, every TCP connection to the address DNS returns, `149.154.166.110`, takes
+      ~19.5 s to open (plain HTTP too, so not TLS/MTU/DNS), while `149.154.167.220`
+      answers in ~0.2 s. For the pin to apply, `TELEGRAM_PROXY` must be `socks5://`
+      (the bot resolves names itself, from `/etc/hosts`), NOT `socks5h://` (the proxy
+      resolves and picks the slow address).
+      **Recheck now and then** on the server (`NET`, `P` as in the wireproxy notes):
+      `docker run --rm --network $NET curlimages/curl -sS -o /dev/null -x "socks5h://botrelay:$P@warp-proxy:1080" --connect-to api.telegram.org:443:149.154.166.110:443 -w '%{time_appconnect}s\n' https://api.telegram.org/`
+      Under a second → the path is fixed: remove the pin and go back to `socks5h://`.
+      Risk while pinned: if Telegram moves the Bot API off `149.154.167.220`, the bot
+      fails outright instead of being slow.
 
 ## Backlog / low priority (non-bot infra)
 
