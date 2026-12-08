@@ -131,6 +131,13 @@ See `project-organization-strategies.md`.
       `.github/workflows/telegram-bot-deploy.yml`. Low urgency (still runs), but
       clears the warning and avoids a future hard break.
 
+- [ ] **TODO: render `/etc/wireproxy/config` at deploy time** — today it's written by hand
+      on the server (see `deploy/wireproxy/config.example`). Idea: keep the example as a
+      template, put the WARP keys and the SOCKS5 password in GitHub secrets, and let the
+      deploy write the real file (like `.env` for `CERTBOT_EMAIL`). Blocker: the file must be
+      owned by uid `65532` with mode `600`, and the deploy user can't `chown` without root —
+      solve that first (sudo rule for one command, or a different ownership scheme).
+
 ## Known wrinkles (documented, fix when they cost)
 
 - [ ] **HACK: `phone-field.tsx` casts `Input as InputComponent<...>`** — silences a

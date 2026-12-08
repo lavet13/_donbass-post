@@ -10,7 +10,7 @@ Restarts the `warp-proxy` container when its WARP tunnel is dead.
 
 Requirements on the host:
 
-- `/etc/wireproxy/config` contains `CheckAlive = 1.1.1.1` in `[Interface]` (owned by `65532:65532`, mode `600`);
+- `/etc/wireproxy/config` contains `CheckAlive = 1.1.1.1` in `[Interface]` (owned by `65532:65532`, mode `600`); start from [`deploy/wireproxy/config.example`](../wireproxy/config.example);
 - the `warp-proxy` service runs with `--info 0.0.0.0:9080` and publishes `127.0.0.1:9080:9080`;
 - `curl` is installed.
 
