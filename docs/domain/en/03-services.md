@@ -244,7 +244,7 @@ Also [D05]:
 
 The commercial trip process is in [05](05-processes.md#511-commercial-trip).
 
-**Whether these customs rules still apply is unknown** (question in [08](08-open-questions.md)).
+**The customs rules in this section are historical.** Per the director, after Russia recognised the DNR and LNR, the customs border between them and the rest of Russia was removed [R04]. Whether the commercial line still runs is a question in [08](08-open-questions.md).
 
 ## 3.8. What isn't accepted
 

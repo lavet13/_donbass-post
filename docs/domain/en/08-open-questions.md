@@ -16,6 +16,7 @@
 | C10 | Parts of the daily cash sheet    | accepted / handed over with a border crossing / without [D21, 2020]                 | sent / handed over / non-cash [D14]                                                                                                             | D21 is newer; check against the cash file                       |
 | C11 | Donbass Post tariffs             | present [D42]                                                                       | the section is gone from the 01.08.2022 version [D43]                                                                                           | ask whether ПД is still a partner                               |
 | C12 | Transit time                     | express 1–3 days [D01]                                                              | 4–10 days depending on route [D45]                                                                                                              | early marketing vs a later table; trust D45                     |
+| C13 | Saint Petersburg                 | the delivery schemes list it as ООО «НАША ПОЧТА» territory [D10–D13]                | per the director, the line was never opened because of COVID [R04]                                                                              | trust the director; the schemes show a plan, not a fact         |
 
 ## 8.2. What to check ourselves, on the data
 
@@ -42,7 +43,7 @@ The Russian version in `ru/08-open-questions.md` is the one to send; the transla
 3. Are the «база ТЛП», «ВИП-база», «база ДС (Деньги)», «база ДО» and "3rd base" sheets of the shared Excel workbook with macros, or separate files or programs? Could we get access to the workbook (a copy without personal data, or read-only with it)?
 4. Which offices and mobile points operate now? A list with codes, as in the office directory. Where are the sorting hubs now?
 5. Which carriers do you work with now: Donbass Post, Crimea Post, CDEK, PEK, KIT, Delovye Linii, Russian Post, Energia? Do the markups (10 %; Russian Post 23–60 %; Crimea Post 30 %) and rounding to 50 ₽ still apply?
-6. Do customs procedures apply in transport now (forwarder, passenger declaration, brokers, express-cargo categories)? Is the commercial line still running?
+6. Is the commercial line still running? (Per the director, the customs border was removed [R04].)
 
 **B. Prices**
 

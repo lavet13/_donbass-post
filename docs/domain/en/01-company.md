@@ -4,13 +4,13 @@
 
 To the customer it is one network, «Наша Почта» (НП). Legally, several organisations perform the delivery, each on its own territory [D10–D13]:
 
-| Entity                                                                      | Territory                                               | Role                                                                                      |
-| --------------------------------------------------------------------------- | ------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| ООО «НАША ПОЧТА»                                                            | Russia: Rostov-on-Don, Moscow, Saint Petersburg, Crimea | performer in Russia; receives parcels from Russian carriers; sorting hub in Rostov-on-Don |
-| ООО «Почта по-новому»                                                       | DNR                                                     | performer in the DNR; sorting hub and head office in Makeevka                             |
-| ООО «Доставка по-новому»                                                    | LNR                                                     | performer in the LNR; sorting hub in Luhansk                                              |
-| individual-entrepreneur forwarders (3–4 entrepreneurs in different schemes) | the border                                              | accompany the cargo across the border [D10–D13]                                           |
-| «Донбасс-Тур» (passenger transport company)                                 | Russia, DNR, Crimea                                     | passenger carrier; joint-carriage agreements [D07], shared drivers [R01]                  |
+| Entity                                                                      | Territory                                                                                                       | Role                                                                                      |
+| --------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| ООО «НАША ПОЧТА»                                                            | Russia: Rostov-on-Don, Moscow, Saint Petersburg (per the schemes; per the director, never opened [R04]), Crimea | performer in Russia; receives parcels from Russian carriers; sorting hub in Rostov-on-Don |
+| ООО «Почта по-новому»                                                       | DNR                                                                                                             | performer in the DNR; sorting hub and head office in Makeevka                             |
+| ООО «Доставка по-новому»                                                    | LNR                                                                                                             | performer in the LNR; sorting hub in Luhansk                                              |
+| individual-entrepreneur forwarders (3–4 entrepreneurs in different schemes) | the border                                                                                                      | accompany the cargo across the border [D10–D13]                                           |
+| «Донбасс-Тур» (passenger transport company)                                 | Russia, DNR, Crimea                                                                                             | passenger carrier; joint-carriage agreements [D07], shared drivers [R01]                  |
 
 Details:
 
@@ -28,6 +28,26 @@ Details:
 - **In September 2016** an LLC was set up. The director wrote «ООО Новая Почта»; most likely ООО «Наша Почта» is meant (question in [08](08-open-questions.md)). Before that, an individual entrepreneur did the work.
 - **After that**, the entrepreneur handled commercial cargo and «Почта по-новому» handled social (personal) cargo.
 - **Later**, the network also served the Zaporozhye and Kherson regions, as far as Melitopol and Skadovsk (no year given).
+
+**Stages of development** — as the director listed them, in order and without years [R04]:
+
+1. Delivery from the DNR to Crimea.
+2. Delivery DNR — LNR.
+3. Commercial delivery from the DNR and LNR to Russia via Rostov-on-Don.
+4. DNR — Rostov-on-Don — all of Russia via Russian carriers.
+5. From the DNR abroad via Russian Post.
+6. Moscow — DNR, including from the Sadovod market.
+7. Saint Petersburg — DNR: not opened in time, COVID got in the way.
+8. Delivery from AliExpress and other online shops.
+9. Direct delivery from the Sadovod market to the DNR and LNR.
+10. Service for Mariupol and the Azov coast.
+11. Service for Crimea via the mainland, and delivery across the Zaporozhye and Kherson regions.
+
+**External difficulties** the company went through [R04]:
+
+- during COVID the border was closed to social (personal) cargo;
+- after the start of the SVO, businesses closed, many men left for the SVO, and part of the population moved to Russia;
+- after Russia recognised the DNR and LNR, the customs border between them and the rest of Russia was removed, and Russian carriers started entering the DNR and LNR themselves. Our inference: delivery across the border stopped being the company's unique advantage.
 
 What the documents show:
 

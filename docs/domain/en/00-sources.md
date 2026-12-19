@@ -81,3 +81,4 @@
 | R01  | The company director's text, sent in chat (December 2026): headcount, vehicles, history, geography                                                                       |
 | R02  | This repository: the legacy MySQL schema (`apps/telegram-bot/src/prisma/mysql/schema.prisma`), the form handlers (`apps/telegram-bot/src/routes/index.ts`), `ROADMAP.md` |
 | R03  | Orders per year exported from the legacy MySQL (27 tables, 2019–2026), made for the thesis                                                                               |
+| R04  | The director's message about the company's stages of development and the difficulties it went through (December 2026)                                                    |
